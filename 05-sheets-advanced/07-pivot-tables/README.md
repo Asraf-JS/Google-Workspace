@@ -2,8 +2,6 @@
 
 In this chapter you will group project costs and status; inspect filters, calculated fields and source coverage.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 75 minutes: 15 explanation/demonstration, 32 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 60 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** A native pivot with checked filters and a calculated-field demonstration or recorded limitation.
@@ -18,7 +16,13 @@ In this chapter you will group project costs and status; inspect filters, calcul
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+PO025, challenge copy only: PJ-A | Planning | IT01 | Quantity 2 | UnitCost 45 | Delivered | week 4 | Additional practice line. Amount is quantity times cost. Extend both formulas and pivot source range; do not alter the baseline workbook.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use Orders A1:K25 after calculating Amount in J and ActiveAmount in K. A recovery route is to repeat Advanced Chapter 2 on the supplied workbook.
 
@@ -56,6 +60,11 @@ Filtered and unfiltered results answer different documented questions.
 
 1. Create a separate practice pivot using the same source. Group by Project.
 2. Add a calculated field for average line amount, using `=SUM(Amount)/COUNTA(OrderID)` and **Summarise by**, **Custom** if supported by the target UI. Compare with a source calculation. Retain SUM of the row-level Amount as the authoritative total.
+
+   ```text
+   =SUM(Amount)/COUNTA(OrderID)
+   ```
+
 3. If that calculated-field expression is rejected, retain the working Amount source column and record the limitation for the trainer; do not replace it with an unrelated metric.
 
 <details markdown="1">
@@ -94,7 +103,7 @@ Amount and count pivots reconciled to formulas and contributing source rows. The
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Build a fresh pivot independently answering Delivered amount by Project, with a count of contributing order lines.
 

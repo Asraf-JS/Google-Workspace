@@ -2,8 +2,6 @@
 
 In this chapter you will generate and inspect formula proposals and chart summaries; test exceptions before accepting.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 55 minutes: 10 explanation/demonstration, 25 guided build and casework, 15 independent challenge, 5 verification and repair. The active portion is 45 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** A checked AI formula proposal and evidence-based findings.
@@ -18,7 +16,13 @@ In this chapter you will generate and inspect formula proposals and chart summar
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Flawed formula proposals to audit if AI is unavailable: `=SUM(Orders!J2:J24)` described as all 24 rows; `=IFERROR(VLOOKUP("IT99",Rates!A2:D7,3,FALSE),0)` described as a confirmed zero rate; `=SUMIFS(Orders!J2:J25,Orders!G2:G25,"Delivered")` described as active amount excluding only Cancelled.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use the native checked workbook and usable Gemini in Sheets access. If unavailable, critique the supplied examples manually and record the AI objective as incomplete.
 
@@ -42,6 +46,17 @@ The proposal is accepted only after it matches the actual schema and control tot
 1. Ask for two findings using the checked project/status summary, without web research.
 2. For each finding, identify the cells that support it. Reject unsupported causal claims, forecasts or benefit percentages.
 3. Write a final finding in your own words with its population and units.
+
+**Session:** new chat | **Grounding:** explicit Orders schema
+
+```text
+Goal: Propose a formula for delivered order amount.
+Context: Fictional Google Sheets analysis.
+Source: Orders rows 2 to 25; Status is G and Amount is J. Header row is 1.
+Expectations: Reply with a formula and explanation only. Do not edit cells. Include only Status equal to Delivered. Use bounded ranges. I will test the formula against the source.
+```
+
+Keep a human check between an AI proposal and the final output.
 
 <details markdown="1">
 <summary>What should you see?</summary>
@@ -94,7 +109,7 @@ Prewritten test matrix and observed proposal results. The result must be support
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Design an independent prompt that includes the population, fields, intended output and tests, then run or manually review its result.
 

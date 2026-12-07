@@ -2,8 +2,6 @@
 
 In this chapter you will choose charts, sparklines and filter views; distinguish source-linked charts from generated analysis snapshots.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 70 minutes: 15 explanation/demonstration, 27 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 55 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** A compact source-linked dashboard with a tested update path.
@@ -18,7 +16,13 @@ In this chapter you will choose charts, sparklines and filter views; distinguish
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Audience questions: Which project has the largest Delivered amount? How much Amount remains Pending? Which practice week has the largest all-orders Amount? PO025 extension: PJ-A, Planning, IT01, Quantity 2, UnitCost 45, Delivered, week 4.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use the checked advanced workbook with all-orders and delivered controls reconciled.
 
@@ -41,6 +45,11 @@ The dashboard identifies the question and population behind each number.
 
 1. On Analysis create week labels 1, 2, 3 and 4 and calculate Amount totals for each with SUMIFS.
 2. On Dashboard create a labelled sparkline using the four weekly result cells, for example `=SPARKLINE(Analysis!B16:E16)` after placing the totals there.
+
+   ```text
+   =SPARKLINE(Analysis!B16:E16)
+   ```
+
 3. Check that the sequence is chronological and its totals reconcile to all-orders Amount.
 
 <details markdown="1">
@@ -94,7 +103,7 @@ Defined dashboard with distinct populations, units and recalculating controls. T
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Build an independent dashboard view answering the three audience questions on the card, with at least one visible reconciliation check.
 

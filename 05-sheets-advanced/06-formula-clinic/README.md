@@ -2,8 +2,6 @@
 
 In this chapter you will debug supplied defects, explain the correction and reconcile a checked sample.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 65 minutes: 15 explanation/demonstration, 22 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 50 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** Three repaired defects with independent baseline reconciliations.
@@ -18,7 +16,13 @@ In this chapter you will debug supplied defects, explain the correction and reco
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Extra fault choices, clinic copy only: change a numeric quantity to text “four”; insert a duplicate lookup key; replace a blank/missing-rate outcome with 0; shorten one delivered summary range by two rows. Diagnose the cause before restoring from Source Snapshot.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use a challenge copy of your advanced workbook. Keep the baseline original untouched.
 
@@ -94,7 +98,7 @@ Defect register with preserved faulty/repaired formulas and test evidence. The r
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Ask a partner to introduce a defect on a separate clinic copy without telling you its cell; if alone, use the card and hide your defect note before diagnosis.
 

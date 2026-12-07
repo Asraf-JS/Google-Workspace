@@ -2,8 +2,6 @@
 
 In this chapter you will compare exact-match VLOOKUP, HLOOKUP and INDEX/MATCH; distinguish a missing key from bad input.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 80 minutes: 15 explanation/demonstration, 37 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 65 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** Exact-match lookup examples and an explicit missing-item result.
@@ -18,15 +16,30 @@ In this chapter you will compare exact-match VLOOKUP, HLOOKUP and INDEX/MATCH; d
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Lookup challenge: Known IT01 and IT06; unknown IT99; blank; space-padded IT03. Duplicate-test mapping adds IT03 with UnitCost 99 only on a disposable copy. Baseline IT03 remains 30. Keep the supplied six-key Rates source intact.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use Orders and Rates. Rates A2:D7 has unique item codes and numeric unit costs.
 
 ## 5.1 Look Up a Rate
 
 1. In a spare Orders column labelled `LookupRate`, enter `=VLOOKUP(D2,Rates!$A$2:$D$7,3,FALSE)` and fill down.
+
+   ```text
+   =VLOOKUP(D2,Rates!$A$2:$D$7,3,FALSE)
+   ```
+
 2. Compare each looked-up rate with the original F column.
 3. In another labelled practice column use `=INDEX(Rates!$C$2:$C$7,MATCH(D2,Rates!$A$2:$A$7,0))` and reconcile the same result.
+
+   ```text
+   =INDEX(Rates!$C$2:$C$7,MATCH(D2,Rates!$A$2:$A$7,0))
+   ```
 
 <details markdown="1">
 <summary>What should you see?</summary>
@@ -41,6 +54,11 @@ IT01 returns 45 and IT06 returns 8. Both formulas use exact matches.
 
 1. On Analysis G1:L1 enter IT01 through IT06. In G2:L2 enter their unit costs 45, 12, 30, 18, 25 and 8.
 2. Put IT03 in F4 and enter `=HLOOKUP(F4,$G$1:$L$2,2,FALSE)` in G4.
+
+   ```text
+   =HLOOKUP(F4,$G$1:$L$2,2,FALSE)
+   ```
+
 3. Change F4 to IT06, check 8, then restore IT03.
 
 <details markdown="1">
@@ -56,6 +74,11 @@ The horizontal lookup returns 30 for IT03 and uses the same explicit matching pr
 
 1. In a spare test cell use item code IT99. Observe the lookup's missing-match error.
 2. Wrap only the intended missing-match case, for example `=IFNA(VLOOKUP("IT99",Rates!$A$2:$D$7,3,FALSE),"Unmapped item")`.
+
+   ```text
+   =IFNA(VLOOKUP("IT99",Rates!$A$2:$D$7,3,FALSE),"Unmapped item")
+   ```
+
 3. Deliberately misspell a function in another spare cell, observe the different error and repair it. Discuss how a blanket IFERROR can hide defects as well as expected missing matches.
 
 <details markdown="1">
@@ -94,7 +117,7 @@ Known/missing/blank/padded-key test matrix with exact-method reconciliation. The
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Design an independent lookup output with Rate, MatchCount and Decision for the mixed intake. A zero rate, unknown key and duplicate key must remain distinguishable.
 
