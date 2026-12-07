@@ -2,8 +2,6 @@
 
 In this chapter you will use dropdowns, custom validation and formula-based conditional formatting.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 65 minutes: 15 explanation/demonstration, 22 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 50 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** Validation rules and a tested pending-order exception highlight.
@@ -18,7 +16,13 @@ In this chapter you will use dropdowns, custom validation and formula-based cond
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Synthetic coverage record, test copy only: PO-TEST | PJ-A | Planning | IT01 | Quantity 5 | UnitCost 45 | Pending | week 4 | Coverage test. Quantity candidates: 0, 2, -1, 1.5, text “two”, blank and numeric text imported from a CSV.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use a practice copy of Orders. Restore all temporary tests before completing the chapter.
 
@@ -41,6 +45,11 @@ The rules reflect the stated training choices and do not silently invent a posit
 
 1. Select A2:K25 and open Format, Conditional formatting.
 2. Use a custom formula `=AND($G2="Pending",$J2>=200)` and a readable light fill.
+
+   ```text
+   =AND($G2="Pending",$J2>=200)
+   ```
+
 3. Check the rule starts at source row 2 and applies across the intended rows.
 
 <details markdown="1">
@@ -94,7 +103,7 @@ Eight-case input validation matrix and five-case exception matrix. The result mu
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Append a synthetic pending record only to the test copy and diagnose whether input validation, flag formulas and conditional formatting extend to it.
 
@@ -124,7 +133,6 @@ Record the defect or uncertainty you investigated, the evidence used, the repair
 Data rules constrain entry; conditional formatting draws attention to defined exceptions.
 
 **Check yourself:** How does a validation rule differ from a coloured warning?
-
 
 ## Zero-Match Check
 

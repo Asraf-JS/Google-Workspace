@@ -2,8 +2,6 @@
 
 In this chapter you will use LEFT, RIGHT, MID and concatenation; check AI categorisation against explicit rules.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 60 minutes: 15 explanation/demonstration, 17 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 45 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** Text extraction and labels with checked category mappings.
@@ -18,7 +16,13 @@ In this chapter you will use LEFT, RIGHT, MID and concatenation; check AI catego
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Identifier intake: PO001; PO024; PO1; blank; IT01; IT06; IT99; “ IT03 ”. Order IDs require PO plus three digits; mapped item keys are the six supplied Rates codes. Do not treat every extracted suffix as a valid key.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Use Orders and Rates. The supplied IDs follow PO plus three digits; this is a training convention.
 
@@ -26,7 +30,20 @@ Use Orders and Rates. The supplied IDs follow PO plus three digits; this is a tr
 
 1. On a separate Text Practice tab copy OrderID and ItemCode from a few rows.
 2. Use `=LEFT(A2,2)` for the prefix and `=RIGHT(A2,3)` for the numeric text.
+
+   ```text
+   =LEFT(A2,2)
+   ```
+
+   ```text
+   =RIGHT(A2,3)
+   ```
+
 3. Use `=MID(A2,3,3)` to extract the same three characters and compare the results. Keep leading zeros as text.
+
+   ```text
+   =MID(A2,3,3)
+   ```
 
 <details markdown="1">
 <summary>What should you see?</summary>
@@ -41,6 +58,11 @@ PO001 yields prefix PO and sequence text 001 rather than a newly assigned key.
 
 1. Copy a space-padded team name from DirtyText.csv into a spare cell and use TRIM to clean it.
 2. Use CONCATENATE or & to build a label from an order ID and project code, for example `=A2&" - "&B2` on Orders.
+
+   ```text
+   =A2&" - "&B2
+   ```
+
 3. Check the underlying separate fields remain available for filtering and analysis.
 
 <details markdown="1">
@@ -94,7 +116,7 @@ Raw/clean text audit and identifier extraction tests. The result must be support
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Independently process the mixed identifier intake into accepted keys and an exception list. Do not rely on string length alone for validity.
 

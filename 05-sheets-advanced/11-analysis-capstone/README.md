@@ -2,8 +2,6 @@
 
 In this chapter you will answer a new project question, substantiate the finding and deliver a checked dashboard.
 
-> **Prompts and values:** use the [copy-paste page](./prompts.md) for the exact values used below.
-
 **Target allocation:** 80 minutes: 15 explanation/demonstration, 37 guided build and casework, 20 independent challenge, 8 verification and repair. The active portion is 65 minutes by design. These are unmeasured targets awaiting a learner pilot.
 
 **Your result:** A source-traceable capstone analysis and checked presentation.
@@ -18,7 +16,13 @@ In this chapter you will answer a new project question, substantiate the finding
 
 ## Before You Begin
 
-Read the [case input](./prompts.md) and use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
+**Case input.** Fictional training material for this lab's casework. It's exercise content to analyse, not a real project decision.
+
+```text
+Capstone questions: Largest Delivered amount by project; Pending records with Amount >=200 and their IDs; highest all-orders Amount by practice week. Scenario PO025: PJ-A, Planning, IT01, Quantity 2, UnitCost 45, Delivered, week 4. No actual budget or profit data is supplied.
+```
+
+Use a separate named casework copy for destructive tests or altered datasets. Keep the baseline unchanged for later chapters. Record source facts, proposed practice and unresolved questions separately.
 
 Create a challenge copy. Use the same 24-order source and six-item Rates table; do not import real purchasing data.
 
@@ -94,7 +98,7 @@ Three-question specification and independently reconciled results. The result mu
 
 ## Independent Challenge
 
-Close the earlier step lists for the first attempt. Use the case input and your own reasoning. If you need help, record the hint and repeat the affected check independently.
+Close the earlier step lists for the first attempt. Use the case input under Before You Begin and your own reasoning. If you need help, record the hint and repeat the affected check independently.
 
 1. Independently compare all-orders and active populations and explain how excluding Cancelled changes the question and results.
 
@@ -124,7 +128,6 @@ Record the defect or uncertainty you investigated, the evidence used, the repair
 The capstone combines reliable data, explicit calculations and a defensible explanation.
 
 **Check yourself:** Would the same result follow if Cancelled records were included?
-
 
 ## Zero-Match Check
 
